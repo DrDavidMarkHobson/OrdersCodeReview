@@ -3,6 +3,21 @@ using Domain;
 
 namespace Application.Orders.Validators;
 
+// Why a single validator for all of these components?
+// Its good they're validated, and together in the context of an order makes sense.
+// That said, I might break down validation into smaller pieces.
+// For example, a CustomerValidator, AddressValidator etc.
+// This could make the code more reusable, and easier to test in isolation.
+// However in the context of an order request, it makes sense to perform that validation together.
+// I presume because this information will be presented to the user together, and that context matters.
+// I don't have a major problem either way.  Although I think i prefer it as it is here, all together.
+
+// Although you should reuse an address validator for billing and shipping.  Ensure the same check is definitely done 
+// for both.
+
+// Might be good to include logging of some validation failures as well beyond this initial validation.
+// Its possible site attackers such as botnets could construct order requests that seem valid.
+// Some protection might be useful for the database in this regard, but in general, what's here will help!
 public class CreateOrderRequestValidator : ICreateOrderRequestValidator
 {
     public bool TryValidate(Customer customer,

@@ -21,6 +21,8 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
+        // Could these be in their own extension methods to keep this cleaner?
+        // Might be easier to read and to write tests for too.
         builder.Services
                .AddScoped<IOrderReader, OrderReader>()
                .AddScoped<IOrderCreator, OrderCreator>()
@@ -83,6 +85,8 @@ public class Program
         app.Run();
     }
 
+    // This could be done in a way where it could be swapped out for different databases more easily.
+    // Might be better in the data access project.
     private static DbConnection CreateInMemoryDatabase()
     {
         var connection = new SqliteConnection("DataSource=file:example.sqlite");
