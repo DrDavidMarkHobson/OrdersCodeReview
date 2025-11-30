@@ -104,7 +104,7 @@ public class OrderDbContext : DbContext
                                              .HasMaxLength(50)
                                              .IsUnicode(false);
 
-                                       entity.Property(e => e.TotalPrice)
+                                       entity.Property(e => e.TotalPrice) //worth considering culture/currency?
                                              .IsRequired()
                                              .HasColumnType("money");
 
@@ -167,7 +167,7 @@ public class OrderDbContext : DbContext
                                                      .HasMaxLength(50)
                                                      .IsUnicode(false);
 
-                                               entity.Property(e => e.Payload)
+                                               entity.Property(e => e.Payload) // consider a check for valid json?
                                                      .IsRequired()
                                                      .IsUnicode(false);
                                            });

@@ -71,7 +71,8 @@ public class Order
         foreach(var item in orderedItems)
             OrderItems.Add(item);
 
-        TotalPrice = orderItems.Select(x => x.Key.Price * x.Value).Sum();
+        // Since Order maintains OrderItems, the get for TotalPrice could do this instead of here.
+        TotalPrice = orderItems.Select(x => x.Key.Price * x.Value).Sum(); 
     }
 
     public void UpdateShippingAddress(string lineOne,

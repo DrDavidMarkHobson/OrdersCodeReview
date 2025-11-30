@@ -10,7 +10,7 @@ public class Address
     public Address(string lineOne,
                    string lineTwo,
                    string lineThree,
-                   string postCode)
+                   string postCode) // should these have default values?
     {
         Hash = GenerateAddressHash(lineOne, lineTwo, lineThree, postCode);
         LineOne = lineOne;
